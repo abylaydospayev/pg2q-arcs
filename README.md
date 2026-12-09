@@ -1,17 +1,18 @@
 # New (n,r)-arcs in PG(2,27), PG(2,29) and PG(2,31)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25010038.svg)](https://doi.org/10.5281/zenodo.25010038)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25010037.svg)](https://doi.org/10.5281/zenodo.25010037)
 
 The data are archived on Zenodo:
 
-- this version (1.0): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
+- version 1.1 (twelve arcs): [doi:10.5281/zenodo.25011949](https://doi.org/10.5281/zenodo.25011949);
+- version 1.0 (the first seven): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
 - all versions, always pointing to the latest: [doi:10.5281/zenodo.25010037](https://doi.org/10.5281/zenodo.25010037).
 
 An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at most r of
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains seven arcs that improve the known lower bounds on m_r(2,q).
+This repository contains twelve arcs that improve the known lower bounds on m_r(2,q).
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
@@ -21,12 +22,22 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,27) | 12 | 281                  | **288**         | `arc_288_12_PG2_27.txt` |
 | PG(2,27) | 19 | 483                  | **487**         | `arc_487_19_PG2_27.txt` |
 | PG(2,29) | 7  | 148                  | **154**         | `arc_154_7_PG2_29.txt`  |
+| PG(2,29) | 10 | 234                  | **235**         | `arc_235_10_PG2_29.txt` |
 | PG(2,29) | 21 | 565                  | **574**         | `arc_574_21_PG2_29.txt` |
+| PG(2,31) | 7  | 158                  | **162**         | `arc_162_7_PG2_31.txt`  |
+| PG(2,31) | 8  | 193                  | **196**         | `arc_196_8_PG2_31.txt`  |
 | PG(2,31) | 12 | 312                  | **315**         | `arc_315_12_PG2_31.txt` |
+| PG(2,31) | 21 | 598                  | **600**         | `arc_600_21_PG2_31.txt` |
+| PG(2,31) | 25 | 734                  | **735**         | `arc_735_25_PG2_31.txt` |
 
-The previous bounds come from the tables in M. Braun, [arXiv:2106.05908](https://arxiv.org/abs/2106.05908).
-For q = 29 and 31 they also come from R. Daskalov, *J. Algebra Comb. Discrete Struct. Appl.* 11(2) (2024) 93–104,
+Version 1.0 had the first seven arcs. Version 1.1 adds the (235,10)-arc in PG(2,29) and the
+(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31).
+
+The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
+and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908).
+For q = 29 and 31 they are listed in Tables 1 and 2 of R. Daskalov, *J. Algebra Comb. Discrete Struct. Appl.* 11(2) (2024) 93–104,
 [doi:10.13069/jacodesmath.v11i2.267](https://doi.org/10.13069/jacodesmath.v11i2.267).
+That paper also constructs the (598,21)-arc in PG(2,31) that held the previous record for that cell.
 
 ## Checking the arcs
 
