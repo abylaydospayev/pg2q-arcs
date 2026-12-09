@@ -109,6 +109,11 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 
 No point can be added to any of the 13 arcs.
 
+`gap_check/weights.g` prints the weight enumerator of each code in GUAVA, saved in
+`gap_check/weights_output.txt`. The number of nonzero weights is between 4 and 11. None of the codes is a two-weight
+code, so none of them gives a strongly regular graph. The [288,3,276]_27 code has only four weights, 276, 279, 282
+and 288, all divisible by 3. In other words, every line of PG(2,27) meets the (288,12)-arc in 0, 6, 9 or 12 points.
+
 ```
 python check_orbits.py arc_*.txt
 ```
