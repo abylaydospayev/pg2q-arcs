@@ -4,6 +4,7 @@
 
 The data are archived on Zenodo:
 
+- version 1.2 (sixteen arcs, with the GAP checks): [doi:10.5281/zenodo.25016166](https://doi.org/10.5281/zenodo.25016166);
 - version 1.1 (twelve arcs): [doi:10.5281/zenodo.25011949](https://doi.org/10.5281/zenodo.25011949);
 - version 1.0 (the first seven): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
 - all versions, always pointing to the latest: [doi:10.5281/zenodo.25010037](https://doi.org/10.5281/zenodo.25010037).
@@ -12,7 +13,7 @@ An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at mo
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains arcs that improve the known lower bounds on m_r(2,q) in sixteen cells.
+This repository contains arcs that improve the known lower bounds on m_r(2,q) in seventeen cells.
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
@@ -22,6 +23,7 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,25) | 17 | 393                  | **394**         | `arc_394_17_PG2_25.txt` |
 | PG(2,27) | 5  | 88                   | **90**          | `arc_90_5_PG2_27.txt`   |
 | PG(2,27) | 8  | 169                  | **170**         | `arc_170_8_PG2_27.txt`  |
+| PG(2,27) | 10 | 223                  | **226**         | `arc_226_10_PG2_27.txt` |
 | PG(2,27) | 12 | 281                  | **288**         | `arc_288_12_PG2_27.txt` |
 | PG(2,27) | 19 | 483                  | **487**         | `arc_487_19_PG2_27.txt` |
 | PG(2,29) | 7  | 148                  | **154**         | `arc_154_7_PG2_29.txt`  |
@@ -34,11 +36,11 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,31) | 21 | 598                  | **600**         | `arc_600_21_PG2_31.txt` |
 | PG(2,31) | 25 | 734                  | **735**         | `arc_735_25_PG2_31.txt` |
 
-Version 1.0 had the first seven arcs. Version 1.1 adds the (235,10)-arc in PG(2,29) and the
-(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). Found after version 1.1, for the next Zenodo
-version: the (380,14)-arc in PG(2,31); the (234,11), (342,15) and (394,17)-arcs in PG(2,25); and the
-(163,7)-arc in PG(2,31), which supersedes our (162,7)-arc. `arc_162_7_PG2_31.txt` stays in the repository
-because it is part of version 1.1.
+Version 1.0 had the first seven arcs. Version 1.1 added the (235,10)-arc in PG(2,29) and the
+(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). Version 1.2 added the (234,11), (342,15) and
+(394,17)-arcs in PG(2,25), the (380,14)-arc in PG(2,31), and the (163,7)-arc in PG(2,31), which supersedes our
+(162,7)-arc; `arc_162_7_PG2_31.txt` stays in the repository because it is part of version 1.1.
+Found after version 1.2, for the next Zenodo version: the (226,10)-arc in PG(2,27).
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
 and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908). For q = 25 the update changes only
@@ -86,7 +88,7 @@ For each arc it
   full weight distribution;
 - compares both results with the line spectrum printed in the certificate.
 
-`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 17 of 17 pass. `gap_output_broken.txt`
+`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 17 of 17 pass (the (226,10)-arc was added after this run; its GAP check follows). `gap_output_broken.txt`
 is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
