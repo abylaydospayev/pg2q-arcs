@@ -84,6 +84,31 @@ is a control run on four deliberately broken copies of the (162,7)-arc: one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
 
+### Full symmetry groups and completeness
+
+`gap_check/stabilisers.g` computes, in GAP, the stabiliser of each arc in PΓL(3,q) (equal to PGL(3,q)
+for prime q). It uses partition backtrack on PΓL(3,q) acting on the q²+q+1 points. The script also checks
+completeness: an arc is complete if every point outside it lies on a line that already holds r points
+of the arc. The output is saved in `gap_check/stab_output.txt`.
+
+| Arc | Group H used in the search | Full stabiliser in PΓL(3,q) | Complete |
+|---|---|---|---|
+| (90,5), q=27 | C3×C3 (order 9) | C3×C3 (9) | yes |
+| (170,8), q=27 | order 9, then one point added | C3 (3) | yes |
+| (288,12), q=27 | QD16 (16) | C3×QD16 (48); its part in PGL(3,27) has order 16 | yes |
+| (487,19), q=27 | C13, then four points added | C2 (2) | yes |
+| (154,7), q=29 | C7⋊C3 (21) | C7⋊C3 (21) | yes |
+| (235,10), q=29 | S4 (24) | S4 (24) | yes |
+| (574,21), q=29 | C7⋊C3 (21) | **PSL(3,2) (168)** | yes |
+| (162,7), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C4 (36) | yes |
+| (196,8), q=31 | S4 (24) | S4 (24) | yes |
+| (315,12), q=31 | C3×S3 (18) | (C3×C3)⋊C6 (54) | yes |
+| (380,14), q=31 | S4 (24) | S4 (24) | yes |
+| (600,21), q=31 | D20 (20) | D20 (20) | yes |
+| (735,25), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C2 (18) | yes |
+
+No point can be added to any of the 13 arcs.
+
 ```
 python check_orbits.py arc_*.txt
 ```
