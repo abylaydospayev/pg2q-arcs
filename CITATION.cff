@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these arcs, please cite them as below."
+title: "Seven new (n,r)-arcs in PG(2,27), PG(2,29) and PG(2,31): point sets and verification script"
+type: dataset
+version: "1.0"
+date-released: 2026-12-09
+license: CC-BY-4.0
+authors:
+  - family-names: Dospayev
+    given-names: Abylay
+    affiliation: Arizona State University
+    orcid: "https://orcid.org/0009-0002-7391-1545"
+keywords:
+  - "(n,r)-arcs"
+  - finite projective planes
+  - linear codes
+  - lower bounds
+  - prescribed automorphism groups
