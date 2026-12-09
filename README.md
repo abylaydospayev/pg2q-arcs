@@ -4,6 +4,7 @@
 
 The data are archived on Zenodo:
 
+- version 1.3 (all seventeen arcs): [doi:10.5281/zenodo.25023343](https://doi.org/10.5281/zenodo.25023343);
 - version 1.2 (sixteen arcs, with the GAP checks): [doi:10.5281/zenodo.25016166](https://doi.org/10.5281/zenodo.25016166);
 - version 1.1 (twelve arcs): [doi:10.5281/zenodo.25011949](https://doi.org/10.5281/zenodo.25011949);
 - version 1.0 (the first seven): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
@@ -40,7 +41,7 @@ Version 1.0 had the first seven arcs. Version 1.1 added the (235,10)-arc in PG(2
 (162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). Version 1.2 added the (234,11), (342,15) and
 (394,17)-arcs in PG(2,25), the (380,14)-arc in PG(2,31), and the (163,7)-arc in PG(2,31), which supersedes our
 (162,7)-arc; `arc_162_7_PG2_31.txt` stays in the repository because it is part of version 1.1.
-Found after version 1.2, for the next Zenodo version: the (226,10)-arc in PG(2,27).
+Version 1.3 added the (226,10)-arc in PG(2,27).
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
 and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908). For q = 25 the update changes only
