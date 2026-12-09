@@ -4,6 +4,7 @@ arc_342_15_PG2_25.txt: q=25 n=342 r=15 | distinct points true, max on a line 15,
 arc_394_17_PG2_25.txt: q=25 n=394 r=17 | distinct points true, max on a line 17, line spectrum matches true | GUAVA: dim 3, d=377 (n-r=377), weights match true -> true
 arc_90_5_PG2_27.txt: q=27 n=90 r=5 | distinct points true, max on a line 5, line spectrum matches true | GUAVA: dim 3, d=85 (n-r=85), weights match true -> true
 arc_170_8_PG2_27.txt: q=27 n=170 r=8 | distinct points true, max on a line 8, line spectrum matches true | GUAVA: dim 3, d=162 (n-r=162), weights match true -> true
+arc_226_10_PG2_27.txt: q=27 n=226 r=10 | distinct points true, max on a line 10, line spectrum matches true | GUAVA: dim 3, d=216 (n-r=216), weights match true -> true
 arc_288_12_PG2_27.txt: q=27 n=288 r=12 | distinct points true, max on a line 12, line spectrum matches true | GUAVA: dim 3, d=276 (n-r=276), weights match true -> true
 arc_487_19_PG2_27.txt: q=27 n=487 r=19 | distinct points true, max on a line 19, line spectrum matches true | GUAVA: dim 3, d=468 (n-r=468), weights match true -> true
 arc_154_7_PG2_29.txt: q=29 n=154 r=7 | distinct points true, max on a line 7, line spectrum matches true | GUAVA: dim 3, d=147 (n-r=147), weights match true -> true
@@ -16,4 +17,4 @@ arc_315_12_PG2_31.txt: q=31 n=315 r=12 | distinct points true, max on a line 12,
 arc_380_14_PG2_31.txt: q=31 n=380 r=14 | distinct points true, max on a line 14, line spectrum matches true | GUAVA: dim 3, d=366 (n-r=366), weights match true -> true
 arc_600_21_PG2_31.txt: q=31 n=600 r=21 | distinct points true, max on a line 21, line spectrum matches true | GUAVA: dim 3, d=579 (n-r=579), weights match true -> true
 arc_735_25_PG2_31.txt: q=31 n=735 r=25 | distinct points true, max on a line 25, line spectrum matches true | GUAVA: dim 3, d=710 (n-r=710), weights match true -> true
-17 of 17 files pass both checks
+18 of 18 files pass both checks

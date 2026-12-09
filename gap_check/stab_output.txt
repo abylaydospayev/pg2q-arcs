@@ -4,6 +4,7 @@ arc_342_15_PG2_25.txt: |Stab in PGammaL(3,25)| = 24 (S4), |Stab in PGL| = 12, or
 arc_394_17_PG2_25.txt: |Stab in PGammaL(3,25)| = 24 (S4), |Stab in PGL| = 12, orbits on the arc [size, how many] [ [ 4, 1 ], [ 6, 3 ], [ 12, 3 ], [ 24, 14 ] ], addable points 0 -> complete  [0 s]
 arc_90_5_PG2_27.txt: |Stab in PGammaL(3,27)| = 9 (C3 x C3), |Stab in PGL| = 9, orbits on the arc [size, how many] [ [ 9, 10 ] ], addable points 0 -> complete  [0 s]
 arc_170_8_PG2_27.txt: |Stab in PGammaL(3,27)| = 3 (C3), |Stab in PGL| = 3, orbits on the arc [size, how many] [ [ 1, 8 ], [ 3, 54 ] ], addable points 0 -> complete  [0 s]
+arc_226_10_PG2_27.txt: |Stab in PGammaL(3,27)| = 12 (A4), |Stab in PGL| = 12, orbits on the arc [size, how many] [ [ 4, 1 ], [ 6, 5 ], [ 12, 16 ] ], addable points 0 -> complete  [0 s]
 arc_288_12_PG2_27.txt: |Stab in PGammaL(3,27)| = 48 (C3 x QD16), |Stab in PGL| = 16, orbits on the arc [size, how many] [ [ 48, 6 ] ], addable points 0 -> complete  [0 s]
 arc_487_19_PG2_27.txt: |Stab in PGammaL(3,27)| = 2 (C2), |Stab in PGL| = 2, orbits on the arc [size, how many] [ [ 1, 19 ], [ 2, 234 ] ], addable points 0 -> complete  [3 s]
 arc_154_7_PG2_29.txt: |Stab in PGammaL(3,29)| = 21 (C7 : C3), |Stab in PGL| = 21, orbits on the arc [size, how many] [ [ 7, 1 ], [ 21, 7 ] ], addable points 0 -> complete  [0 s]

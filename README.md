@@ -88,7 +88,7 @@ For each arc it
   full weight distribution;
 - compares both results with the line spectrum printed in the certificate.
 
-`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 17 of 17 pass (the (226,10)-arc was added after this run; its GAP check follows). `gap_output_broken.txt`
+`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 18 of 18 pass. `gap_output_broken.txt`
 is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
@@ -107,6 +107,7 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 | (394,17), q=25 | A4 (12) | S4 (24); its part in PGL(3,25) has order 12 | yes |
 | (90,5), q=27 | C3×C3 (order 9) | C3×C3 (9) | yes |
 | (170,8), q=27 | order 9, then one point added | C3 (3) | yes |
+| (226,10), q=27 | A4 (12) | A4 (12) | yes |
 | (288,12), q=27 | QD16 (16) | C3×QD16 (48); its part in PGL(3,27) has order 16 | yes |
 | (487,19), q=27 | C13, then four points added | C2 (2) | yes |
 | (154,7), q=29 | C7⋊C3 (21) | C7⋊C3 (21) | yes |
@@ -120,12 +121,14 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 | (600,21), q=31 | D20 (20) | D20 (20) | yes |
 | (735,25), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C2 (18) | yes |
 
-No point can be added to any of the 17 arcs.
+No point can be added to any of the 18 arcs.
 
 `gap_check/weights.g` prints the weight enumerator of each code in GUAVA, saved in
 `gap_check/weights_output.txt`. The number of nonzero weights is between 4 and 11. None of the codes is a two-weight
 code, so none of them gives a strongly regular graph. The [288,3,276]_27 code has only four weights, 276, 279, 282
 and 288, all divisible by 3. In other words, every line of PG(2,27) meets the (288,12)-arc in 0, 6, 9 or 12 points.
+The [226,3,216]_27 code also has only four weights, 216, 219, 222 and 225, all divisible by 3: every line meets
+the (226,10)-arc in 1, 4, 7 or 10 points.
 
 ```
 python check_orbits.py arc_*.txt
