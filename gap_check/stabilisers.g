@@ -1,11 +1,12 @@
 # Full collineation stabiliser of each arc, and completeness, in GAP.
 # PGammaL(3,q) acts on the q^2+q+1 points of PG(2,q) (normed row vectors); for prime q it equals PGL(3,q),
-# for q = 27 the Frobenius x -> x^3 is added. The stabiliser of the arc's point set is computed by
+# for q = p^m (25, 27) the Frobenius x -> x^p is added. The stabiliser of the arc's point set is computed by
 # GAP's partition backtrack (Stabilizer with OnSets). An arc is complete if every point outside it
 # lies on a line that already holds r points of the arc.
 # Data: arcs_data.g (see make_gap_data.py). Run: gap -q stabilisers.g
 SizeScreen([400, 24]);
 if not IsBound(DATA) then DATA := "arcs_data.g"; fi;
+Read("field.g");
 Read(DATA);
 Print("GAP ", GAPInfo.Version, "\n");
 ComplStr := function(k) if k = 0 then return "complete"; else return "NOT complete"; fi; end;
@@ -13,20 +14,14 @@ StabArc := function(A)
   local q, n, r, F, x, pol, w, E, P, pts, S, G, PGL, frob, Stab, StabL, orbs, M, counts, full, free, t0, sd;
   t0 := Runtime();
   q := A.q; n := A.n; r := A.r; F := GF(q);
-  if q = 27 then
-    x := Indeterminate(GF(3), "x"); pol := x^3 + 2*x + 1;
-    w := RootsOfUPol(GF(27), pol)[1];
-    E := t -> (t mod 3) * One(F) + (QuoInt(t, 3) mod 3) * w + QuoInt(t, 9) * w^2;
-  else
-    E := t -> t * One(F);
-  fi;
+  E := FieldEval(A);
   P := Set(List(Filtered(Elements(F^3), v -> not IsZero(v)), NormedRowVector));
   pts := List(A.L, t -> NormedRowVector([E(QuoInt(t, q^2)), E(QuoInt(t, q) mod q), E(t mod q)]));
   S := Set(List(pts, v -> PositionSorted(P, v)));
   if Length(S) <> n then Error("points"); fi;
   PGL := Action(GL(3, q), P, OnLines);
-  if q = 27 then
-    frob := PermList(List(P, v -> PositionSorted(P, List(v, c -> c^3))));
+  if not IsPrimeInt(q) then
+    frob := PermList(List(P, v -> PositionSorted(P, List(v, c -> c^Characteristic(F)))));
     G := ClosureGroup(PGL, frob);
   else
     G := PGL;

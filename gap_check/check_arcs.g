@@ -4,21 +4,13 @@
 SizeScreen([400, 24]);
 LoadPackage("guava");
 if not IsBound(DATA) then DATA := "arcs_data.g"; fi;
+Read("field.g");
 Read(DATA);
 Print("GAP ", GAPInfo.Version, ", GUAVA ", InstalledPackageVersion("guava"), "\n");
 CheckArc := function(A)
   local q, n, r, F, x, pol, w, E, pts, nz, norm, lines, M, counts, spec, C, d, W, okLines, okCode, s;
   q := A.q; n := A.n; r := A.r; F := GF(q);
-  if q = 27 then
-    x := Indeterminate(GF(3), "x");
-    pol := x^3 + 2*x + 1;
-    if not IsIrreducibleRingElement(PolynomialRing(GF(3), [x]), pol) then Error("not irreducible"); fi;
-    w := RootsOfUPol(GF(27), pol)[1];   # any root: the conjugate roots give Frobenius-images, same line counts
-    E := t -> (t mod 3) * One(F) + (QuoInt(t, 3) mod 3) * w + QuoInt(t, 9) * w^2;
-  else
-    if not IsPrimeInt(q) then Error("q"); fi;
-    E := t -> t * One(F);
-  fi;
+  E := FieldEval(A);
   pts := List(A.L, t -> [E(QuoInt(t, q^2)), E(QuoInt(t, q) mod q), E(t mod q)]);
   nz := ForAll(pts, v -> not IsZero(v));
   norm := Set(List(Filtered(pts, v -> not IsZero(v)), NormedRowVector));

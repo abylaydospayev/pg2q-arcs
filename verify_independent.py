@@ -1,60 +1,74 @@
 """Independent re-check of arc certificates. Shares no code with verify_arc.py.
 
 GF(p) for prime q: numpy arithmetic mod p.
-GF(27): element a = a0 + 3 a1 + 9 a2  <->  a0 + a1 x + a2 x^2 in GF(3)[x]/(x^3 + 2x + 1).
-  Method A: element -> 3x3 matrix of "multiply by the element" over GF(3) (companion matrix powers);
+GF(p^m) (q = 25, 27): the field is read from the certificate line
+  "Field GF(q) = GF(p)[x]/(poly); an integer a = a0 + p*a1 + ... stands for a0 + a1*x + ...".
+  Method A: element -> m x m matrix of "multiply by the element" over GF(p) (powers of the companion matrix);
             product = matrix product, read back from the first column.
   Method B: find a primitive element g, build log/antilog tables, multiply via logs.
-  The two multiplication tables must agree on all 27*27 pairs.
+  The two multiplication tables must agree on all q*q pairs (and a primitive element must exist,
+  which fails if the polynomial is reducible).
 Then: parse the point list, reject zero vectors and projective duplicates, count the arc's points
 on every one of the q^2+q+1 lines with vectorised table lookups, and compare with the header (n, r).
 """
 import re, sys, itertools
 import numpy as np
 
-def gf27_tables():
-    p = 3
-    # companion matrix C of x^3 + 0x^2 + 2x + 1 : x^3 = -2x - 1 = x + 2 (mod 3)
-    C = np.array([[0, 0, 2], [1, 0, 1], [0, 1, 0]], dtype=np.int64)  # columns: x*1, x*x, x*x^2
-    I = np.eye(3, dtype=np.int64)
-    X = [I, C % p, (C @ C) % p]
-    def to_mat(a):
-        d = [(a // 3 ** i) % 3 for i in range(3)]
-        return sum(d[i] * X[i] for i in range(3)) % p
-    def from_vec(v):
-        return int(v[0] + 3 * v[1] + 9 * v[2])
-    mats = [to_mat(a) for a in range(27)]
-    MUL_A = np.array([[from_vec((mats[a] @ mats[b])[:, 0] % p) for b in range(27)] for a in range(27)])
-    ADD = np.array([[from_vec([((a // 3 ** i) + (b // 3 ** i)) % 3 for i in range(3)]) for b in range(27)] for a in range(27)])
-    # irreducibility: no root of x^3 + 2x + 1 in GF(3)
-    assert all((t ** 3 + 2 * t + 1) % 3 for t in range(3)), 'polynomial has a root'
-    # Method B: log tables from a primitive element, found with Method A only for the search
-    for g in range(2, 27):
+def parse_poly(s, p, m):
+    """'x^2 + 4x + 2' -> low coefficients [c0, ..., c_{m-1}] of the monic polynomial of degree m."""
+    c = [0] * (m + 1)
+    for term in s.replace(' ', '').split('+'):
+        mt = re.fullmatch(r'(\d*)(x(?:\^(\d+))?)?', term)
+        coef = int(mt.group(1)) if mt.group(1) else 1
+        deg = (int(mt.group(3)) if mt.group(3) else 1) if mt.group(2) else 0
+        c[deg] = (c[deg] + coef) % p
+    assert c[m] == 1 and len([t for t in s.split('+')]) >= 2, 'expected a monic polynomial of degree m'
+    return c[:m]
+
+def gf_tables(p, m, low):
+    q = p ** m
+    C = np.zeros((m, m), dtype=np.int64)              # multiplication by x on the basis 1, x, ..., x^(m-1)
+    for j in range(m - 1):
+        C[j + 1, j] = 1
+    C[:, m - 1] = [(-t) % p for t in low]              # x^m = -(c0 + c1 x + ...)
+    X = [np.eye(m, dtype=np.int64)]
+    for _ in range(m - 1):
+        X.append(X[-1] @ C % p)
+    dig = lambda a: [(a // p ** i) % p for i in range(m)]
+    from_vec = lambda v: int(sum(int(v[i]) * p ** i for i in range(m)))
+    mats = [sum(d * Xi for d, Xi in zip(dig(a), X)) % p for a in range(q)]
+    MUL_A = np.array([[from_vec((mats[a] @ mats[b])[:, 0] % p) for b in range(q)] for a in range(q)])
+    ADD = np.array([[from_vec([(x + y) % p for x, y in zip(dig(a), dig(b))]) for b in range(q)] for a in range(q)])
+    exp = None
+    for g in range(2, q):
         pw, seen = 1, []
-        for _ in range(26):
+        for _ in range(q - 1):
             seen.append(pw); pw = MUL_A[pw][g]
-        if len(set(seen)) == 26:
-            break
-    exp = seen; log = {v: i for i, v in enumerate(exp)}
-    MUL_B = np.zeros((27, 27), dtype=np.int64)
-    for a in range(1, 27):
-        for b in range(1, 27):
-            MUL_B[a][b] = exp[(log[a] + log[b]) % 26]
-    assert (MUL_A == MUL_B).all(), 'the two GF(27) multiplications disagree'
+        if len(set(seen)) == q - 1:
+            exp = seen; break
+    assert exp is not None, 'no primitive element: the polynomial is not irreducible'
+    log = {v: i for i, v in enumerate(exp)}
+    MUL_B = np.zeros((q, q), dtype=np.int64)
+    for a in range(1, q):
+        for b in range(1, q):
+            MUL_B[a][b] = exp[(log[a] + log[b]) % (q - 1)]
+    assert (MUL_A == MUL_B).all(), f'the two GF({q}) multiplications disagree'
     return ADD, MUL_A
 
-def tables(q):
-    if q == 27:
-        return gf27_tables()
-    assert all(q % k for k in range(2, q)), 'only primes and 27 supported'
-    a = np.arange(q)
-    return (a[:, None] + a[None, :]) % q, (a[:, None] * a[None, :]) % q
+def tables(q, text):
+    if all(q % k for k in range(2, q)):
+        a = np.arange(q)
+        return (a[:, None] + a[None, :]) % q, (a[:, None] * a[None, :]) % q
+    mt = re.search(r'Field GF\((\d+)\) = GF\((\d+)\)\[x\]/\(([^)]*)\)', text)
+    assert mt and int(mt.group(1)) == q, 'certificate does not state the field polynomial'
+    p = int(mt.group(2)); m = round(np.log(q) / np.log(p)); assert p ** m == q
+    return gf_tables(p, m, parse_poly(mt.group(3), p, m))
 
 def check(fn):
     text = open(fn).read()
     n, r, q = map(int, re.search(r'\((\d+),(\d+)\)-arc in PG\(2,(\d+)\)', text).groups())
     raw = [tuple(map(int, t)) for t in re.findall(r'\((\d+),(\d+),(\d+)\)', text.split('Points', 1)[1])]
-    ADD, MUL = tables(q)
+    ADD, MUL = tables(q, text)
     INV = {a: int(np.nonzero(MUL[a] == 1)[0][0]) for a in range(1, q)}
     assert len(raw) == n, f'{len(raw)} points listed, header says {n}'
     assert all(0 <= x < q for P in raw for x in P), 'coordinate out of range'

@@ -1,4 +1,4 @@
-# New (n,r)-arcs in PG(2,27), PG(2,29) and PG(2,31)
+# New (n,r)-arcs in PG(2,25), PG(2,27), PG(2,29) and PG(2,31)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25010037.svg)](https://doi.org/10.5281/zenodo.25010037)
 
@@ -12,11 +12,14 @@ An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at mo
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains thirteen arcs that improve the known lower bounds on m_r(2,q).
+This repository contains arcs that improve the known lower bounds on m_r(2,q) in sixteen cells.
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
 |----------|----|---------------------:|----------------:|-------------------------|
+| PG(2,25) | 11 | 231                  | **234**         | `arc_234_11_PG2_25.txt` |
+| PG(2,25) | 15 | 341                  | **342**         | `arc_342_15_PG2_25.txt` |
+| PG(2,25) | 17 | 393                  | **394**         | `arc_394_17_PG2_25.txt` |
 | PG(2,27) | 5  | 88                   | **90**          | `arc_90_5_PG2_27.txt`   |
 | PG(2,27) | 8  | 169                  | **170**         | `arc_170_8_PG2_27.txt`  |
 | PG(2,27) | 12 | 281                  | **288**         | `arc_288_12_PG2_27.txt` |
@@ -24,7 +27,7 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,29) | 7  | 148                  | **154**         | `arc_154_7_PG2_29.txt`  |
 | PG(2,29) | 10 | 234                  | **235**         | `arc_235_10_PG2_29.txt` |
 | PG(2,29) | 21 | 565                  | **574**         | `arc_574_21_PG2_29.txt` |
-| PG(2,31) | 7  | 158                  | **162**         | `arc_162_7_PG2_31.txt`  |
+| PG(2,31) | 7  | 158                  | **163**         | `arc_163_7_PG2_31.txt`  |
 | PG(2,31) | 8  | 193                  | **196**         | `arc_196_8_PG2_31.txt`  |
 | PG(2,31) | 12 | 312                  | **315**         | `arc_315_12_PG2_31.txt` |
 | PG(2,31) | 14 | 378                  | **380**         | `arc_380_14_PG2_31.txt` |
@@ -32,11 +35,14 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,31) | 25 | 734                  | **735**         | `arc_735_25_PG2_31.txt` |
 
 Version 1.0 had the first seven arcs. Version 1.1 adds the (235,10)-arc in PG(2,29) and the
-(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). The (380,14)-arc in PG(2,31) was found
-after version 1.1 and will go into the next Zenodo version.
+(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). Found after version 1.1, for the next Zenodo
+version: the (380,14)-arc in PG(2,31); the (234,11), (342,15) and (394,17)-arcs in PG(2,25); and the
+(163,7)-arc in PG(2,31), which supersedes our (162,7)-arc. `arc_162_7_PG2_31.txt` stays in the repository
+because it is part of version 1.1.
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
-and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908).
+and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908). For q = 25 the update changes only
+r = 3 and r = 18, so the values for r = 11, 15 and 17 are those of the 2019 paper.
 For q = 29 and 31 they are listed in Tables 1 and 2 of R. Daskalov, *J. Algebra Comb. Discrete Struct. Appl.* 11(2) (2024) 93–104,
 [doi:10.13069/jacodesmath.v11i2.267](https://doi.org/10.13069/jacodesmath.v11i2.267).
 That paper also constructs the (598,21)-arc in PG(2,31) that held the previous record for that cell.
@@ -51,7 +57,7 @@ python verify_arc.py arc_*.txt
 
 For every file the script checks the following, then prints the line spectrum and `VERIFIED`:
 
-- the field arithmetic is correct (for q = 27);
+- the field arithmetic is correct (for q = 25 and 27);
 - the coordinates are in range;
 - the points are distinct;
 - every line of the plane has at most r of the points, and some line has exactly r.
@@ -60,9 +66,9 @@ For every file the script checks the following, then prints the line spectrum an
 python verify_independent.py arc_*.txt
 ```
 
-A second checker that shares no code with `verify_arc.py` (it needs numpy). It builds GF(27) in two
-independent ways, as 3×3 multiplication matrices over GF(3) and from log tables of a primitive element,
-and requires them to agree. It rejects zero vectors and scalar multiples of the same point, and checks that
+A second checker that shares no code with `verify_arc.py` (it needs numpy). It reads the field
+polynomial from each certificate and builds GF(25) and GF(27) in two independent ways, as multiplication
+matrices over the prime field and from log tables of a primitive element, and requires them to agree. It rejects zero vectors and scalar multiples of the same point, and checks that
 the total number of point–line incidences is n(q+1).
 
 ```
@@ -71,7 +77,8 @@ gap -q check_arcs.g
 ```
 
 A third check, in [GAP](https://www.gap-system.org/) with the GUAVA package. It does no Python
-arithmetic: all finite-field work is done by GAP. For q = 27 it uses a root of x³ + 2x + 1 in GAP's GF(27).
+arithmetic: all finite-field work is done by GAP. For q = 25 and 27 it uses a root, in GAP's GF(q), of the
+polynomial stated in the certificate (`field.g`).
 For each arc it
 
 - counts the points of the arc on every line of PG(2,q);
@@ -79,7 +86,7 @@ For each arc it
   full weight distribution;
 - compares both results with the line spectrum printed in the certificate.
 
-`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 13 of 13 pass. `gap_output_broken.txt`
+`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 17 of 17 pass. `gap_output_broken.txt`
 is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
@@ -93,6 +100,9 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 
 | Arc | Group H used in the search | Full stabiliser in PΓL(3,q) | Complete |
 |---|---|---|---|
+| (234,11), q=25 | A4 (12) | A4 (12) | yes |
+| (342,15), q=25 | A4 (12) | S4 (24); its part in PGL(3,25) has order 12 | yes |
+| (394,17), q=25 | A4 (12) | S4 (24); its part in PGL(3,25) has order 12 | yes |
 | (90,5), q=27 | C3×C3 (order 9) | C3×C3 (9) | yes |
 | (170,8), q=27 | order 9, then one point added | C3 (3) | yes |
 | (288,12), q=27 | QD16 (16) | C3×QD16 (48); its part in PGL(3,27) has order 16 | yes |
@@ -100,14 +110,15 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 | (154,7), q=29 | C7⋊C3 (21) | C7⋊C3 (21) | yes |
 | (235,10), q=29 | S4 (24) | S4 (24) | yes |
 | (574,21), q=29 | C7⋊C3 (21) | **PSL(3,2) (168)** | yes |
-| (162,7), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C4 (36) | yes |
+| (162,7), q=31 (v1.1) | (C3×C3)⋊C2 (18) | (C3×C3)⋊C4 (36) | yes |
+| (163,7), q=31 | (C3×C3)⋊C2 (18), then one point added | C4 (4) | yes |
 | (196,8), q=31 | S4 (24) | S4 (24) | yes |
 | (315,12), q=31 | C3×S3 (18) | (C3×C3)⋊C6 (54) | yes |
 | (380,14), q=31 | S4 (24) | S4 (24) | yes |
 | (600,21), q=31 | D20 (20) | D20 (20) | yes |
 | (735,25), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C2 (18) | yes |
 
-No point can be added to any of the 13 arcs.
+No point can be added to any of the 17 arcs.
 
 `gap_check/weights.g` prints the weight enumerator of each code in GUAVA, saved in
 `gap_check/weights_output.txt`. The number of nonzero weights is between 4 and 11. None of the codes is a two-weight
@@ -133,6 +144,7 @@ Each certificate is plain text. It contains:
 
 How field elements are written:
 
+- **GF(25)** is GF(5)[x]/(x² + 4x + 2). The integer a0 + 5·a1 stands for a0 + a1·x.
 - **GF(27)** is GF(3)[x]/(x³ + 2x + 1). The integer a0 + 3·a1 + 9·a2 stands for a0 + a1·x + a2·x².
 - **q = 29 and 31**: coordinates are integers mod q.
 
