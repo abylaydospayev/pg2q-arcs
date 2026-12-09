@@ -12,7 +12,7 @@ An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at mo
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains twelve arcs that improve the known lower bounds on m_r(2,q).
+This repository contains thirteen arcs that improve the known lower bounds on m_r(2,q).
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
@@ -27,11 +27,13 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,31) | 7  | 158                  | **162**         | `arc_162_7_PG2_31.txt`  |
 | PG(2,31) | 8  | 193                  | **196**         | `arc_196_8_PG2_31.txt`  |
 | PG(2,31) | 12 | 312                  | **315**         | `arc_315_12_PG2_31.txt` |
+| PG(2,31) | 14 | 378                  | **380**         | `arc_380_14_PG2_31.txt` |
 | PG(2,31) | 21 | 598                  | **600**         | `arc_600_21_PG2_31.txt` |
 | PG(2,31) | 25 | 734                  | **735**         | `arc_735_25_PG2_31.txt` |
 
 Version 1.0 had the first seven arcs. Version 1.1 adds the (235,10)-arc in PG(2,29) and the
-(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31).
+(162,7), (196,8), (600,21) and (735,25)-arcs in PG(2,31). The (380,14)-arc in PG(2,31) was found
+after version 1.1 and will go into the next Zenodo version.
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
 and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908).
