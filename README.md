@@ -94,6 +94,28 @@ is a control run on four deliberately broken copies of the (162,7)-arc: one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
 
+```
+cd magma
+magma arcs_data.m check_arcs.m
+```
+
+A fourth check, in [Magma](http://magma.maths.usyd.edu.au/magma/). `check_arcs.m` is a script of about twenty
+lines. It builds GF(q) from the polynomial stated in each certificate, takes the points as the columns of a
+3×n generator matrix, and uses Magma's `LinearCode`, `MinimumDistance` and `WeightDistribution` to check that
+
+- no column is zero and no two columns are proportional;
+- the code has dimension 3 and minimum distance n−r;
+- the weight distribution equals the line spectrum of the certificate (a line with k points gives q−1
+  codewords of weight n−k);
+- the arc is complete.
+
+`make_magma_data.py` rebuilds `arcs_data.m` from the certificates.
+
+*The Magma script has not been run in Magma yet.* We have no Magma licence, and the Magma online calculator
+could not be reached when the script was written. We tested its logic and its data file with
+`check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m`: 18 of 18 pass,
+and four damaged records are all rejected. If you run the script, we would be glad to hear the result.
+
 ### Full symmetry groups and completeness
 
 `gap_check/stabilisers.g` computes, in GAP, the stabiliser of each arc in PΓL(3,q) (equal to PGL(3,q)
