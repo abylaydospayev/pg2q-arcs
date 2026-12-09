@@ -66,6 +66,25 @@ and requires them to agree. It rejects zero vectors and scalar multiples of the 
 the total number of point–line incidences is n(q+1).
 
 ```
+cd gap_check
+gap -q check_arcs.g
+```
+
+A third check, in [GAP](https://www.gap-system.org/) with the GUAVA package. It does no Python
+arithmetic: all finite-field work is done by GAP. For q = 27 it uses a root of x³ + 2x + 1 in GAP's GF(27).
+For each arc it
+
+- counts the points of the arc on every line of PG(2,q);
+- builds the [n,3,n−r]_q code spanned by the points, and uses GUAVA to get its minimum distance and
+  full weight distribution;
+- compares both results with the line spectrum printed in the certificate.
+
+`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 13 of 13 pass. `gap_output_broken.txt`
+is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
+a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
+rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
+
+```
 python check_orbits.py arc_*.txt
 ```
 

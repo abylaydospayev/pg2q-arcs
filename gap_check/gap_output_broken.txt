@@ -1,0 +1,6 @@
+GAP 4.12.1, GUAVA 3.18
+t_exact_dup.txt (deliberately broken copy of the (162,7)-arc): q=31 n=162 r=7 | distinct points false, max on a line 8, line spectrum matches false | GUAVA: dim 3, d=154 (n-r=155), weights match false -> false
+t_overfull.txt (deliberately broken copy of the (162,7)-arc): q=31 n=162 r=7 | distinct points true, max on a line 8, line spectrum matches false | GUAVA: dim 3, d=154 (n-r=155), weights match false -> false
+t_scalar_dup.txt (deliberately broken copy of the (162,7)-arc): q=31 n=162 r=7 | distinct points false, max on a line 8, line spectrum matches false | GUAVA: dim 3, d=154 (n-r=155), weights match false -> false
+t_zero.txt (deliberately broken copy of the (162,7)-arc): q=31 n=162 r=7 | distinct points false, max on a line 8, line spectrum matches false | GUAVA: dim 3, d=154 (n-r=155), weights match false -> false
+0 of 4 files pass both checks
