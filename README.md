@@ -182,6 +182,7 @@ Each arc is a union of orbits of a prescribed group H ≤ PGL(3,q). This is the 
 For each H, the condition "at most r points on every line" becomes a 0/1 integer program over the
 point orbits. That program was solved with the CP-SAT solver of Google OR-Tools, asking for *at least*
 n points and then maximising. The search code was written with the help of an AI assistant (Claude).
+It is in [`search/`](search/), with instructions and an example that finds the (154,7)-arc in PG(2,29) again.
 You do not need the search code to check the results: `verify_arc.py` re-checks every line directly.
 
 ## License
