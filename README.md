@@ -57,6 +57,15 @@ For every file the script checks the following, then prints the line spectrum an
 - every line of the plane has at most r of the points, and some line has exactly r.
 
 ```
+python verify_independent.py arc_*.txt
+```
+
+A second checker that shares no code with `verify_arc.py` (it needs numpy). It builds GF(27) in two
+independent ways, as 3×3 multiplication matrices over GF(3) and from log tables of a primitive element,
+and requires them to agree. It rejects zero vectors and scalar multiples of the same point, and checks that
+the total number of point–line incidences is n(q+1).
+
+```
 python check_orbits.py arc_*.txt
 ```
 
