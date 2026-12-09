@@ -1,5 +1,12 @@
 # New (n,r)-arcs in PG(2,27), PG(2,29) and PG(2,31)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25010038.svg)](https://doi.org/10.5281/zenodo.25010038)
+
+The data are archived on Zenodo:
+
+- this version (1.0): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
+- all versions, always pointing to the latest: [doi:10.5281/zenodo.25010037](https://doi.org/10.5281/zenodo.25010037).
+
 An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at most r of
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
