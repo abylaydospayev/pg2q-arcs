@@ -1,0 +1,6 @@
+*.olean
+*.ilean
+*.olean.*
+Certs/*.log
+__pycache__/
+build_run.out

@@ -116,6 +116,21 @@ could not be reached when the script was written. We tested its logic and its da
 `check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m`: 18 of 18 pass,
 and four damaged records are all rejected. If you run the script, we would be glad to hear the result.
 
+### Formal proofs in Lean 4
+
+[`lean/`](lean/) contains a fifth, machine-checked verification. For each certificate it proves a
+Lean 4 theorem, using Mathlib's projective space: *for every field F with q elements, PG(2,F) contains an
+(n,r)-arc*.
+
+- The line counts are checked by the Lean kernel itself (`decide +kernel`, no `native_decide`).
+- A proof in Mathlib shows that the checker is sound. It covers GF(25) and GF(27) through their defining
+  polynomials and transfers the result to any field of that order.
+- `#print axioms` lists only the three standard axioms for every theorem.
+- Every module was re-checked with leanchecker (lean4checker); the certificate modules were replayed from
+  an empty environment.
+
+The saved logs and the build instructions are in [`lean/README.md`](lean/README.md).
+
 ### Full symmetry groups and completeness
 
 `gap_check/stabilisers.g` computes, in GAP, the stabiliser of each arc in PΓL(3,q) (equal to PGL(3,q)
