@@ -4,7 +4,8 @@
 
 The data are archived on Zenodo:
 
-- version 1.3 (all seventeen arcs): [doi:10.5281/zenodo.25023343](https://doi.org/10.5281/zenodo.25023343);
+- version 1.4 (eighteen arcs, with the Lean 4 proofs): [doi:10.5281/zenodo.25070755](https://doi.org/10.5281/zenodo.25070755);
+- version 1.3 (seventeen arcs): [doi:10.5281/zenodo.25023343](https://doi.org/10.5281/zenodo.25023343);
 - version 1.2 (sixteen arcs, with the GAP checks): [doi:10.5281/zenodo.25016166](https://doi.org/10.5281/zenodo.25016166);
 - version 1.1 (twelve arcs): [doi:10.5281/zenodo.25011949](https://doi.org/10.5281/zenodo.25011949);
 - version 1.0 (the first seven): [doi:10.5281/zenodo.25010038](https://doi.org/10.5281/zenodo.25010038);
@@ -14,7 +15,7 @@ An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at mo
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains arcs that improve the known lower bounds on m_r(2,q) in seventeen cells.
+This repository contains arcs that improve the known lower bounds on m_r(2,q) in eighteen cells.
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
@@ -27,6 +28,7 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,27) | 10 | 223                  | **226**         | `arc_226_10_PG2_27.txt` |
 | PG(2,27) | 12 | 281                  | **288**         | `arc_288_12_PG2_27.txt` |
 | PG(2,27) | 19 | 483                  | **487**         | `arc_487_19_PG2_27.txt` |
+| PG(2,27) | 26 | 677                  | **683**         | `arc_683_26_PG2_27.txt` |
 | PG(2,29) | 7  | 148                  | **154**         | `arc_154_7_PG2_29.txt`  |
 | PG(2,29) | 10 | 234                  | **235**         | `arc_235_10_PG2_29.txt` |
 | PG(2,29) | 21 | 565                  | **574**         | `arc_574_21_PG2_29.txt` |
@@ -42,6 +44,7 @@ Version 1.0 had the first seven arcs. Version 1.1 added the (235,10)-arc in PG(2
 (394,17)-arcs in PG(2,25), the (380,14)-arc in PG(2,31), and the (163,7)-arc in PG(2,31), which supersedes our
 (162,7)-arc; `arc_162_7_PG2_31.txt` stays in the repository because it is part of version 1.1.
 Version 1.3 added the (226,10)-arc in PG(2,27).
+Version 1.4 added the (683,26)-arc in PG(2,27) and the Lean 4 proofs in [`lean/`](lean/).
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
 and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908). For q = 25 the update changes only
@@ -89,7 +92,7 @@ For each arc it
   full weight distribution;
 - compares both results with the line spectrum printed in the certificate.
 
-`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 18 of 18 pass. `gap_output_broken.txt`
+`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 19 of 19 pass. `gap_output_broken.txt`
 is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
@@ -113,7 +116,7 @@ lines. It builds GF(q) from the polynomial stated in each certificate, takes the
 
 *The Magma script has not been run in Magma yet.* We have no Magma licence, and the Magma online calculator
 could not be reached when the script was written. We tested its logic and its data file with
-`check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m`: 18 of 18 pass,
+`check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m`: 19 of 19 pass,
 and four damaged records are all rejected. If you run the script, we would be glad to hear the result.
 
 ### Formal proofs in Lean 4
@@ -158,15 +161,17 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 | (380,14), q=31 | S4 (24) | S4 (24) | yes |
 | (600,21), q=31 | D20 (20) | D20 (20) | yes |
 | (735,25), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C2 (18) | yes |
+| (683,26), q=27 | none (built from blocking sets) | trivial (1) | yes |
 
-No point can be added to any of the 18 arcs.
+No point can be added to any of the 19 arcs.
 
 `gap_check/weights.g` prints the weight enumerator of each code in GUAVA, saved in
 `gap_check/weights_output.txt`. The number of nonzero weights is between 4 and 11. None of the codes is a two-weight
 code, so none of them gives a strongly regular graph. The [288,3,276]_27 code has only four weights, 276, 279, 282
 and 288, all divisible by 3. In other words, every line of PG(2,27) meets the (288,12)-arc in 0, 6, 9 or 12 points.
 The [226,3,216]_27 code also has only four weights, 216, 219, 222 and 225, all divisible by 3: every line meets
-the (226,10)-arc in 1, 4, 7 or 10 points.
+the (226,10)-arc in 1, 4, 7 or 10 points. The [683,3,657]_27 code has four weights too, 657, 660, 663 and 666:
+every line meets the (683,26)-arc in 17, 20, 23 or 26 points.
 
 ```
 python check_orbits.py arc_*.txt
@@ -182,7 +187,7 @@ Each certificate is plain text. It contains:
 
 - the parameters and the previous bound;
 - the line spectrum;
-- the generators of the group H of projectivities that the arc is built from;
+- the generators of the group H of projectivities that the arc is built from (for the (683,26)-arc, its construction);
 - the complete list of points, with the first nonzero coordinate scaled to 1.
 
 How field elements are written:
@@ -193,12 +198,20 @@ How field elements are written:
 
 ## How the arcs were found
 
-Each arc is a union of orbits of a prescribed group H ≤ PGL(3,q). This is the Kramer–Mesner method.
+Each arc except the (683,26)-arc is a union of orbits of a prescribed group H ≤ PGL(3,q). This is the Kramer–Mesner method.
 For each H, the condition "at most r points on every line" becomes a 0/1 integer program over the
 point orbits. That program was solved with the CP-SAT solver of Google OR-Tools, asking for *at least*
 n points and then maximising. The search code was written with the help of an AI assistant (Claude).
 It is in [`search/`](search/), with instructions and an example that finds the (154,7)-arc in PG(2,29) again.
 You do not need the search code to check the results: `verify_arc.py` re-checks every line directly.
+
+The (683,26)-arc in PG(2,27) was constructed directly, not found by search. It is the complement of the union of two
+disjoint blocking sets of size 37 = q + q^(2/3) + 1. The first, B1, is the Rédei-type linear blocking set formed by
+the graph {(x, Tr(x), 1)} of the trace map GF(27) → GF(3) together with its 10 determined directions. The second
+is the image of B1 under a projectivity, listed in the certificate, chosen so that the two are disjoint. Every line
+meets each of the two blocking sets, so it has at most 28 − 2 = 26 points of the complement. The
+construction idea comes from B. Csajbók et al., *Small 3-fold blocking sets in PG(2,p^n)*,
+[arXiv:2512.24689](https://arxiv.org/abs/2512.24689).
 
 ## License
 

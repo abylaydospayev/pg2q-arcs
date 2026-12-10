@@ -6,6 +6,7 @@
 'Arcs.arc_226_10_PG2_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Arcs.arc_288_12_PG2_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Arcs.arc_487_19_PG2_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arcs.arc_683_26_PG2_27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Arcs.arc_154_7_PG2_29' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Arcs.arc_235_10_PG2_29' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Arcs.arc_574_21_PG2_29' depends on axioms: [propext, Classical.choice, Quot.sound]

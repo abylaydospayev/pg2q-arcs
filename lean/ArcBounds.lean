@@ -7,6 +7,7 @@ import Certs.Cert_170_8_27
 import Certs.Cert_226_10_27
 import Certs.Cert_288_12_27
 import Certs.Cert_487_19_27
+import Certs.Cert_683_26_27
 import Certs.Cert_154_7_29
 import Certs.Cert_235_10_29
 import Certs.Cert_574_21_29
@@ -86,6 +87,13 @@ theorem arc_487_19_PG2_27 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F
   have h := (coord27 F hF).hasArc
     (certOK_of_parts ArcData.head_487_19_27 ArcData.rows_487_19_27)
   rwa [show ArcData.arc_487_19_27.length = 487 from rfl] at h
+
+/-- m_26(2,27) ≥ 683. -/
+theorem arc_683_26_PG2_27 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 27) :
+    HasArc F 683 26 := by
+  have h := (coord27 F hF).hasArc
+    (certOK_of_parts ArcData.head_683_26_27 ArcData.rows_683_26_27)
+  rwa [show ArcData.arc_683_26_27.length = 683 from rfl] at h
 
 /-- m_7(2,29) ≥ 154. -/
 theorem arc_154_7_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
@@ -167,6 +175,7 @@ end Arcs
 #print axioms Arcs.arc_226_10_PG2_27
 #print axioms Arcs.arc_288_12_PG2_27
 #print axioms Arcs.arc_487_19_PG2_27
+#print axioms Arcs.arc_683_26_PG2_27
 #print axioms Arcs.arc_154_7_PG2_29
 #print axioms Arcs.arc_235_10_PG2_29
 #print axioms Arcs.arc_574_21_PG2_29
