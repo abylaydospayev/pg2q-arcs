@@ -1,9 +1,10 @@
-# New (n,r)-arcs in PG(2,25), PG(2,27), PG(2,29) and PG(2,31)
+# New (n,r)-arcs in PG(2,q), q = 17, 23, 25, 27, 29, 31
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25010037.svg)](https://doi.org/10.5281/zenodo.25010037)
 
 The data are archived on Zenodo:
 
+- version 1.5 (twenty-five arcs, with the Lean 4 proofs): [doi:10.5281/zenodo.25104900](https://doi.org/10.5281/zenodo.25104900);
 - version 1.4 (eighteen arcs, with the Lean 4 proofs): [doi:10.5281/zenodo.25070755](https://doi.org/10.5281/zenodo.25070755);
 - version 1.3 (seventeen arcs): [doi:10.5281/zenodo.25023343](https://doi.org/10.5281/zenodo.25023343);
 - version 1.2 (sixteen arcs, with the GAP checks): [doi:10.5281/zenodo.25016166](https://doi.org/10.5281/zenodo.25016166);
@@ -15,11 +16,13 @@ An **(n,r)-arc** in the projective plane PG(2,q) is a set of n points with at mo
 them on every line and exactly r on some line. Equivalently, it is a projective
 [n, 3, n−r]_q linear code. Let m_r(2,q) be the largest n for which an (n,r)-arc exists.
 
-This repository contains arcs that improve the known lower bounds on m_r(2,q) in eighteen cells.
+This repository contains arcs that improve the known lower bounds on m_r(2,q) in twenty-five cells.
 It also contains a short script, standard library only, that checks them.
 
 | Plane    | r  | Previous lower bound | New lower bound | Certificate             |
 |----------|----|---------------------:|----------------:|-------------------------|
+| PG(2,17) | 8  | 114                  | **115**         | `arc_115_8_PG2_17.txt`  |
+| PG(2,23) | 10 | 192                  | **195**         | `arc_195_10_PG2_23.txt` |
 | PG(2,25) | 11 | 231                  | **234**         | `arc_234_11_PG2_25.txt` |
 | PG(2,25) | 15 | 341                  | **342**         | `arc_342_15_PG2_25.txt` |
 | PG(2,25) | 17 | 393                  | **394**         | `arc_394_17_PG2_25.txt` |
@@ -28,10 +31,15 @@ It also contains a short script, standard library only, that checks them.
 | PG(2,27) | 10 | 223                  | **226**         | `arc_226_10_PG2_27.txt` |
 | PG(2,27) | 12 | 281                  | **288**         | `arc_288_12_PG2_27.txt` |
 | PG(2,27) | 19 | 483                  | **487**         | `arc_487_19_PG2_27.txt` |
+| PG(2,27) | 22 | 561                  | **563**         | `arc_563_22_PG2_27.txt` |
 | PG(2,27) | 26 | 677                  | **683**         | `arc_683_26_PG2_27.txt` |
 | PG(2,29) | 7  | 148                  | **154**         | `arc_154_7_PG2_29.txt`  |
 | PG(2,29) | 10 | 234                  | **235**         | `arc_235_10_PG2_29.txt` |
+| PG(2,29) | 13 | 325                  | **326**         | `arc_326_13_PG2_29.txt` |
+| PG(2,29) | 14 | 364                  | **366**         | `arc_366_14_PG2_29.txt` |
 | PG(2,29) | 21 | 565                  | **574**         | `arc_574_21_PG2_29.txt` |
+| PG(2,29) | 22 | 596                  | **597**         | `arc_597_22_PG2_29.txt` |
+| PG(2,29) | 23 | 628                  | **630**         | `arc_630_23_PG2_29.txt` |
 | PG(2,31) | 7  | 158                  | **163**         | `arc_163_7_PG2_31.txt`  |
 | PG(2,31) | 8  | 193                  | **196**         | `arc_196_8_PG2_31.txt`  |
 | PG(2,31) | 12 | 312                  | **315**         | `arc_315_12_PG2_31.txt` |
@@ -45,6 +53,10 @@ Version 1.0 had the first seven arcs. Version 1.1 added the (235,10)-arc in PG(2
 (162,7)-arc; `arc_162_7_PG2_31.txt` stays in the repository because it is part of version 1.1.
 Version 1.3 added the (226,10)-arc in PG(2,27).
 Version 1.4 added the (683,26)-arc in PG(2,27) and the Lean 4 proofs in [`lean/`](lean/).
+Version 1.5 added the (115,8)-arc in PG(2,17), the (195,10)-arc in PG(2,23), the (563,22)-arc in PG(2,27), and the
+(326,13), (366,14), (597,22) and (630,23)-arcs in PG(2,29), all with Lean proofs. Each certificate states the previous
+bound and its source; for q = 17 that is S. Ball's table of bounds on three-dimensional codes, and the (596,22)-arc in
+PG(2,29) is Theorem 3.1 of Daskalov's 2024 paper cited below.
 
 The previous bounds are those of M. Braun, *J. Combin. Des.* 27 (2019) ([arXiv:1808.02702](https://arxiv.org/abs/1808.02702)),
 and his 2021 update [arXiv:2106.05908](https://arxiv.org/abs/2106.05908). For q = 25 the update changes only
@@ -92,7 +104,7 @@ For each arc it
   full weight distribution;
 - compares both results with the line spectrum printed in the certificate.
 
-`gap_output.txt` is the saved run with GAP 4.12.1 and GUAVA 3.18: 19 of 19 pass. `gap_output_broken.txt`
+`gap_output.txt` is the saved run with GAP and GUAVA: 26 of 26 pass. `gap_output_broken.txt`
 is a control run on four deliberately broken copies of the (162,7)-arc: one with a repeated point, one with
 a scalar multiple of a point, one with the zero vector, and one with a line holding r+1 points. All four are
 rejected. `make_gap_data.py` rebuilds `arcs_data.g` from the certificates.
@@ -116,7 +128,7 @@ lines. It builds GF(q) from the polynomial stated in each certificate, takes the
 
 *The Magma script has not been run in Magma yet.* We have no Magma licence, and the Magma online calculator
 could not be reached when the script was written. We tested its logic and its data file with
-`check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m`: 19 of 19 pass,
+`check_arcs_mirror.py`, a line-by-line Python transcription that reads the same `arcs_data.m` (the 19 arcs of version 1.4): 19 of 19 pass,
 and four damaged records are all rejected. If you run the script, we would be glad to hear the result.
 
 ### Formal proofs in Lean 4
@@ -162,8 +174,15 @@ of the arc. The output is saved in `gap_check/stab_output.txt`.
 | (600,21), q=31 | D20 (20) | D20 (20) | yes |
 | (735,25), q=31 | (C3×C3)⋊C2 (18) | (C3×C3)⋊C2 (18) | yes |
 | (683,26), q=27 | none (built from blocking sets) | trivial (1) | yes |
+| (115,8), q=17 | none (conic internal points minus a blocking set) | C2 (2) | yes |
+| (195,10), q=23 | none (conic internal points minus a blocking set) | S3 (6) | yes |
+| (326,13), q=29 | none (conic internal points minus a blocking set) | C2 (2) | yes |
+| (366,14), q=29 | none (conic internal points minus a blocking set) | D10 (10) | yes |
+| (563,22), q=27 | none (7 conic tangents plus 19 points) | trivial (1) | yes |
+| (597,22), q=29 | none (10 conic tangents plus 19 points) | trivial (1) | yes |
+| (630,23), q=29 | none (8 conic tangents plus 29 points) | trivial (1) | yes |
 
-No point can be added to any of the 19 arcs.
+No point can be added to any of the 26 arcs.
 
 `gap_check/weights.g` prints the weight enumerator of each code in GUAVA, saved in
 `gap_check/weights_output.txt`. The number of nonzero weights is between 4 and 11. None of the codes is a two-weight

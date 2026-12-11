@@ -1,4 +1,6 @@
 import ArcSound
+import Certs.Cert_115_8_17
+import Certs.Cert_195_10_23
 import Certs.Cert_234_11_25
 import Certs.Cert_342_15_25
 import Certs.Cert_394_17_25
@@ -7,10 +9,15 @@ import Certs.Cert_170_8_27
 import Certs.Cert_226_10_27
 import Certs.Cert_288_12_27
 import Certs.Cert_487_19_27
+import Certs.Cert_563_22_27
 import Certs.Cert_683_26_27
 import Certs.Cert_154_7_29
 import Certs.Cert_235_10_29
+import Certs.Cert_326_13_29
+import Certs.Cert_366_14_29
 import Certs.Cert_574_21_29
+import Certs.Cert_597_22_29
+import Certs.Cert_630_23_29
 import Certs.Cert_162_7_31
 import Certs.Cert_163_7_31
 import Certs.Cert_196_8_31
@@ -25,12 +32,26 @@ set_option maxRecDepth 100000
 # Lower bounds m_r(2,q) ≥ n, kernel-checked
 
 Each theorem says: for EVERY field `F` with `q` elements, the plane PG(2,F) contains an
-(n,r)-arc. The point sets are the certificates of github.com/abylaydospayev/pg2q-arcs; the
+(n,r)-arc. The point sets are the certificates of doi:10.5281/zenodo.25010037; the
 check that no line meets them in more than r points is done by the Lean kernel
 (`decide +kernel` in `Certs/`), and `ArcSound.lean` proves the checker sound.
 -/
 
 namespace Arcs
+
+/-- m_8(2,17) ≥ 115. -/
+theorem arc_115_8_PG2_17 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 17) :
+    HasArc F 115 8 := by
+  have h := ((haveI : Fact (Nat.Prime 17) := ⟨by norm_num⟩; coordPrime 17 F hF)).hasArc
+    (certOK_of_parts ArcData.head_115_8_17 ArcData.rows_115_8_17)
+  rwa [show ArcData.arc_115_8_17.length = 115 from rfl] at h
+
+/-- m_10(2,23) ≥ 195. -/
+theorem arc_195_10_PG2_23 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 23) :
+    HasArc F 195 10 := by
+  have h := ((haveI : Fact (Nat.Prime 23) := ⟨by norm_num⟩; coordPrime 23 F hF)).hasArc
+    (certOK_of_parts ArcData.head_195_10_23 ArcData.rows_195_10_23)
+  rwa [show ArcData.arc_195_10_23.length = 195 from rfl] at h
 
 /-- m_11(2,25) ≥ 234. -/
 theorem arc_234_11_PG2_25 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 25) :
@@ -88,6 +109,13 @@ theorem arc_487_19_PG2_27 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F
     (certOK_of_parts ArcData.head_487_19_27 ArcData.rows_487_19_27)
   rwa [show ArcData.arc_487_19_27.length = 487 from rfl] at h
 
+/-- m_22(2,27) ≥ 563. -/
+theorem arc_563_22_PG2_27 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 27) :
+    HasArc F 563 22 := by
+  have h := (coord27 F hF).hasArc
+    (certOK_of_parts ArcData.head_563_22_27 ArcData.rows_563_22_27)
+  rwa [show ArcData.arc_563_22_27.length = 563 from rfl] at h
+
 /-- m_26(2,27) ≥ 683. -/
 theorem arc_683_26_PG2_27 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 27) :
     HasArc F 683 26 := by
@@ -109,12 +137,40 @@ theorem arc_235_10_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F
     (certOK_of_parts ArcData.head_235_10_29 ArcData.rows_235_10_29)
   rwa [show ArcData.arc_235_10_29.length = 235 from rfl] at h
 
+/-- m_13(2,29) ≥ 326. -/
+theorem arc_326_13_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
+    HasArc F 326 13 := by
+  have h := ((haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)).hasArc
+    (certOK_of_parts ArcData.head_326_13_29 ArcData.rows_326_13_29)
+  rwa [show ArcData.arc_326_13_29.length = 326 from rfl] at h
+
+/-- m_14(2,29) ≥ 366. -/
+theorem arc_366_14_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
+    HasArc F 366 14 := by
+  have h := ((haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)).hasArc
+    (certOK_of_parts ArcData.head_366_14_29 ArcData.rows_366_14_29)
+  rwa [show ArcData.arc_366_14_29.length = 366 from rfl] at h
+
 /-- m_21(2,29) ≥ 574. -/
 theorem arc_574_21_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
     HasArc F 574 21 := by
   have h := ((haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)).hasArc
     (certOK_of_parts ArcData.head_574_21_29 ArcData.rows_574_21_29)
   rwa [show ArcData.arc_574_21_29.length = 574 from rfl] at h
+
+/-- m_22(2,29) ≥ 597. -/
+theorem arc_597_22_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
+    HasArc F 597 22 := by
+  have h := ((haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)).hasArc
+    (certOK_of_parts ArcData.head_597_22_29 ArcData.rows_597_22_29)
+  rwa [show ArcData.arc_597_22_29.length = 597 from rfl] at h
+
+/-- m_23(2,29) ≥ 630. -/
+theorem arc_630_23_PG2_29 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 29) :
+    HasArc F 630 23 := by
+  have h := ((haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)).hasArc
+    (certOK_of_parts ArcData.head_630_23_29 ArcData.rows_630_23_29)
+  rwa [show ArcData.arc_630_23_29.length = 630 from rfl] at h
 
 /-- m_7(2,31) ≥ 162. -/
 theorem arc_162_7_PG2_31 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F = 31) :
@@ -167,6 +223,8 @@ theorem arc_735_25_PG2_31 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F
 
 end Arcs
 
+#print axioms Arcs.arc_115_8_PG2_17
+#print axioms Arcs.arc_195_10_PG2_23
 #print axioms Arcs.arc_234_11_PG2_25
 #print axioms Arcs.arc_342_15_PG2_25
 #print axioms Arcs.arc_394_17_PG2_25
@@ -175,10 +233,15 @@ end Arcs
 #print axioms Arcs.arc_226_10_PG2_27
 #print axioms Arcs.arc_288_12_PG2_27
 #print axioms Arcs.arc_487_19_PG2_27
+#print axioms Arcs.arc_563_22_PG2_27
 #print axioms Arcs.arc_683_26_PG2_27
 #print axioms Arcs.arc_154_7_PG2_29
 #print axioms Arcs.arc_235_10_PG2_29
+#print axioms Arcs.arc_326_13_PG2_29
+#print axioms Arcs.arc_366_14_PG2_29
 #print axioms Arcs.arc_574_21_PG2_29
+#print axioms Arcs.arc_597_22_PG2_29
+#print axioms Arcs.arc_630_23_PG2_29
 #print axioms Arcs.arc_162_7_PG2_31
 #print axioms Arcs.arc_163_7_PG2_31
 #print axioms Arcs.arc_196_8_PG2_31

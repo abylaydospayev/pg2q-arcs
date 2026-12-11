@@ -1,4 +1,6 @@
 GAP 4.12.1, GUAVA 3.18
+arc_115_8_PG2_17.txt: q=17 n=115 r=8 | distinct points true, max on a line 8, line spectrum matches true | GUAVA: dim 3, d=107 (n-r=107), weights match true -> true
+arc_195_10_PG2_23.txt: q=23 n=195 r=10 | distinct points true, max on a line 10, line spectrum matches true | GUAVA: dim 3, d=185 (n-r=185), weights match true -> true
 arc_234_11_PG2_25.txt: q=25 n=234 r=11 | distinct points true, max on a line 11, line spectrum matches true | GUAVA: dim 3, d=223 (n-r=223), weights match true -> true
 arc_342_15_PG2_25.txt: q=25 n=342 r=15 | distinct points true, max on a line 15, line spectrum matches true | GUAVA: dim 3, d=327 (n-r=327), weights match true -> true
 arc_394_17_PG2_25.txt: q=25 n=394 r=17 | distinct points true, max on a line 17, line spectrum matches true | GUAVA: dim 3, d=377 (n-r=377), weights match true -> true
@@ -7,10 +9,15 @@ arc_170_8_PG2_27.txt: q=27 n=170 r=8 | distinct points true, max on a line 8, li
 arc_226_10_PG2_27.txt: q=27 n=226 r=10 | distinct points true, max on a line 10, line spectrum matches true | GUAVA: dim 3, d=216 (n-r=216), weights match true -> true
 arc_288_12_PG2_27.txt: q=27 n=288 r=12 | distinct points true, max on a line 12, line spectrum matches true | GUAVA: dim 3, d=276 (n-r=276), weights match true -> true
 arc_487_19_PG2_27.txt: q=27 n=487 r=19 | distinct points true, max on a line 19, line spectrum matches true | GUAVA: dim 3, d=468 (n-r=468), weights match true -> true
+arc_563_22_PG2_27.txt: q=27 n=563 r=22 | distinct points true, max on a line 22, line spectrum matches true | GUAVA: dim 3, d=541 (n-r=541), weights match true -> true
 arc_683_26_PG2_27.txt: q=27 n=683 r=26 | distinct points true, max on a line 26, line spectrum matches true | GUAVA: dim 3, d=657 (n-r=657), weights match true -> true
 arc_154_7_PG2_29.txt: q=29 n=154 r=7 | distinct points true, max on a line 7, line spectrum matches true | GUAVA: dim 3, d=147 (n-r=147), weights match true -> true
 arc_235_10_PG2_29.txt: q=29 n=235 r=10 | distinct points true, max on a line 10, line spectrum matches true | GUAVA: dim 3, d=225 (n-r=225), weights match true -> true
+arc_326_13_PG2_29.txt: q=29 n=326 r=13 | distinct points true, max on a line 13, line spectrum matches true | GUAVA: dim 3, d=313 (n-r=313), weights match true -> true
+arc_366_14_PG2_29.txt: q=29 n=366 r=14 | distinct points true, max on a line 14, line spectrum matches true | GUAVA: dim 3, d=352 (n-r=352), weights match true -> true
 arc_574_21_PG2_29.txt: q=29 n=574 r=21 | distinct points true, max on a line 21, line spectrum matches true | GUAVA: dim 3, d=553 (n-r=553), weights match true -> true
+arc_597_22_PG2_29.txt: q=29 n=597 r=22 | distinct points true, max on a line 22, line spectrum matches true | GUAVA: dim 3, d=575 (n-r=575), weights match true -> true
+arc_630_23_PG2_29.txt: q=29 n=630 r=23 | distinct points true, max on a line 23, line spectrum matches true | GUAVA: dim 3, d=607 (n-r=607), weights match true -> true
 arc_162_7_PG2_31.txt: q=31 n=162 r=7 | distinct points true, max on a line 7, line spectrum matches true | GUAVA: dim 3, d=155 (n-r=155), weights match true -> true
 arc_163_7_PG2_31.txt: q=31 n=163 r=7 | distinct points true, max on a line 7, line spectrum matches true | GUAVA: dim 3, d=156 (n-r=156), weights match true -> true
 arc_196_8_PG2_31.txt: q=31 n=196 r=8 | distinct points true, max on a line 8, line spectrum matches true | GUAVA: dim 3, d=188 (n-r=188), weights match true -> true
@@ -18,4 +25,4 @@ arc_315_12_PG2_31.txt: q=31 n=315 r=12 | distinct points true, max on a line 12,
 arc_380_14_PG2_31.txt: q=31 n=380 r=14 | distinct points true, max on a line 14, line spectrum matches true | GUAVA: dim 3, d=366 (n-r=366), weights match true -> true
 arc_600_21_PG2_31.txt: q=31 n=600 r=21 | distinct points true, max on a line 21, line spectrum matches true | GUAVA: dim 3, d=579 (n-r=579), weights match true -> true
 arc_735_25_PG2_31.txt: q=31 n=735 r=25 | distinct points true, max on a line 25, line spectrum matches true | GUAVA: dim 3, d=710 (n-r=710), weights match true -> true
-19 of 19 files pass both checks
+26 of 26 files pass both checks

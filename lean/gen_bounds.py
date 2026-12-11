@@ -9,7 +9,9 @@ for f in ROOT.glob("Certs/Cert_*.lean"):
     certs.append((q, r, n))
 certs.sort()
 
-coord = {25: "coord25 F hF", 27: "coord27 F hF",
+coord = {17: "(haveI : Fact (Nat.Prime 17) := ⟨by norm_num⟩; coordPrime 17 F hF)",
+         23: "(haveI : Fact (Nat.Prime 23) := ⟨by norm_num⟩; coordPrime 23 F hF)",
+         25: "coord25 F hF", 27: "coord27 F hF",
          29: "(haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩; coordPrime 29 F hF)",
          31: "(haveI : Fact (Nat.Prime 31) := ⟨by norm_num⟩; coordPrime 31 F hF)"}
 out = ["import ArcSound"]
@@ -17,7 +19,7 @@ out += [f"import Certs.Cert_{n}_{r}_{q}" for q, r, n in certs]
 out += ["", "set_option maxRecDepth 100000", "", "/-!", "# Lower bounds m_r(2,q) ≥ n, kernel-checked",
         "",
         "Each theorem says: for EVERY field `F` with `q` elements, the plane PG(2,F) contains an",
-        "(n,r)-arc. The point sets are the certificates of github.com/abylaydospayev/pg2q-arcs; the",
+        "(n,r)-arc. The point sets are the certificates of doi:10.5281/zenodo.25010037; the",
         "check that no line meets them in more than r points is done by the Lean kernel",
         "(`decide +kernel` in `Certs/`), and `ArcSound.lean` proves the checker sound.",
         "-/", "", "namespace Arcs", ""]
